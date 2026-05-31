@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaceWolf — Run. Bet. Win.</title>
+  <meta name="description" content="Challenge your friends to run, stake real money, and settle automatically. The social fitness app that actually keeps you accountable." />
+  <meta property="og:title" content="PaceWolf — Run. Bet. Win." />
+  <meta property="og:description" content="Challenge your friends to run, stake real money, and settle automatically." />
+  <meta property="og:image" content="https://pacewolf.run/images/og.png" />
+  <meta property="og:url" content="https://pacewolf.run" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/images/logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #0A0C10;
+      --bg-elevated:  #13161E;
+      --bg-card:      #1A1D27;
+      --green:        #4ADE80;
+      --green-dim:    rgba(74, 222, 128, 0.12);
+      --green-border: rgba(74, 222, 128, 0.25);
+      --text-primary: #F0F2F5;
+      --text-secondary: #8A92A3;
+      --text-tertiary:  #545D70;
+      --border:       rgba(255,255,255,0.07);
+      --radius:       16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Layout ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(10, 12, 16, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-logo span {
+      font-weight: 700; font-size: 18px; color: var(--text-primary);
+      letter-spacing: -0.3px;
+    }
+    .nav-cta {
+      background: var(--green); color: #0A0C10;
+      font-weight: 700; font-size: 14px;
+      padding: 9px 20px; border-radius: 100px;
+      text-decoration: none; transition: opacity 0.15s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 96px 0 80px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(74,222,128,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-logo {
+      width: 88px; height: 88px;
+      border-radius: 22px;
+      margin: 0 auto 28px;
+      display: block;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--green-dim); border: 1px solid var(--green-border);
+      color: var(--green); font-size: 13px; font-weight: 600;
+      padding: 5px 14px; border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    .hero-badge::before { content: '●'; font-size: 8px; }
+    h1 {
+      font-size: clamp(42px, 7vw, 72px);
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1.05;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+    h1 .accent { color: var(--green); }
+    .hero-sub {
+      font-size: clamp(16px, 2.5vw, 20px);
+      color: var(--text-secondary);
+      max-width: 520px; margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    /* ── Waitlist form ── */
+    .waitlist-form {
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      max-width: 460px; margin: 0 auto;
+    }
+    .input-row {
+      display: flex; width: 100%; gap: 8px;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 14px; padding: 6px 6px 6px 18px;
+      transition: border-color 0.2s;
+    }
+    .input-row:focus-within { border-color: var(--green-border); }
+    .input-row input {
+      flex: 1; background: none; border: none; outline: none;
+      color: var(--text-primary); font-size: 15px; font-family: inherit;
+    }
+    .input-row input::placeholder { color: var(--text-tertiary); }
+    .btn-join {
+      background: var(--green); color: #0A0C10;
+      font-weight: 700; font-size: 15px; font-family: inherit;
+      padding: 12px 24px; border-radius: 10px;
+      border: none; cursor: pointer; white-space: nowrap;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn-join:hover { opacity: 0.88; }
+    .btn-join:active { transform: scale(0.97); }
+    .btn-join:disabled { opacity: 0.5; cursor: not-allowed; }
+    .form-note { font-size: 12px; color: var(--text-tertiary); }
+    .success-msg {
+      display: none;
+      background: var(--green-dim); border: 1px solid var(--green-border);
+      color: var(--green); border-radius: 12px;
+      padding: 14px 20px; font-size: 14px; font-weight: 500; text-align: center;
+      width: 100%;
+    }
+
+    /* ── Social proof ── */
+    .social-proof {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; margin-top: 32px;
+      font-size: 13px; color: var(--text-tertiary);
+    }
+    .avatars { display: flex; }
+    .avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 2px solid var(--bg);
+      background: var(--bg-card);
+      margin-left: -8px; first-child { margin-left: 0; }
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 600; color: var(--green);
+    }
+    .avatar:first-child { margin-left: 0; }
+
+    /* ── How it works ── */
+    .section { padding: 80px 0; }
+    .section-label {
+      text-align: center;
+      font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--green);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      text-align: center;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800; letter-spacing: -1px;
+      margin-bottom: 14px;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--text-secondary); font-size: 17px;
+      max-width: 480px; margin: 0 auto 56px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .step {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: border-color 0.2s;
+    }
+    .step:hover { border-color: var(--green-border); }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--green-dim); border: 1px solid var(--green-border);
+      color: var(--green); font-size: 14px; font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .step h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .step p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+    /* ── Features ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .feature-icon {
+      font-size: 28px; margin-bottom: 14px; display: block;
+    }
+    .feature-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .feature-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+
+    /* ── Divider ── */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* ── Bottom CTA ── */
+    .bottom-cta {
+      padding: 96px 0;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .bottom-cta::before {
+      content: '';
+      position: absolute; bottom: -100px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(circle, rgba(74,222,128,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .bottom-cta h2 {
+      font-size: clamp(30px, 5vw, 52px);
+      font-weight: 900; letter-spacing: -1.5px;
+      margin-bottom: 16px;
+    }
+    .bottom-cta p {
+      color: var(--text-secondary); font-size: 18px;
+      max-width: 420px; margin: 0 auto 40px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-logo { display: flex; align-items: center; gap: 8px; }
+    .footer-logo img { width: 22px; height: 22px; border-radius: 6px; }
+    .footer-logo span { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a {
+      font-size: 13px; color: var(--text-tertiary);
+      text-decoration: none; transition: color 0.15s;
+    }
+    .footer-links a:hover { color: var(--text-secondary); }
+    .footer-copy { font-size: 13px; color: var(--text-tertiary); }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .hero { padding: 64px 0 60px; }
+      .input-row { flex-direction: column; padding: 10px; }
+      .btn-join { width: 100%; padding: 14px; text-align: center; }
+      nav .nav-cta { display: none; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="/">
+        <img src="/images/logo.png" alt="PaceWolf logo" />
+        <span>PaceWolf</span>
+      </a>
+      <a class="nav-cta" href="#waitlist">Get Early Access</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container">
+      <img class="hero-logo" src="/images/logo.png" alt="PaceWolf" />
+      <div class="hero-badge">Coming to iOS</div>
+      <h1>Run. Bet.<br /><span class="accent">Win.</span></h1>
+      <p class="hero-sub">
+        Challenge your friends to run, stake real money, and settle automatically.
+        The social fitness app that actually keeps you accountable.
+      </p>
+
+      <div class="waitlist-form" id="waitlist">
+        <div class="success-msg" id="success-msg">
+          🎉 You're on the list! We'll reach out before launch.
+        </div>
+        <form id="waitlist-form" onsubmit="submitWaitlist(event)">
+          <div class="input-row">
+            <input
+              type="email" name="email"
+              placeholder="your@email.com"
+              required autocomplete="email"
+            />
+            <button class="btn-join" type="submit" id="submit-btn">
+              Join Waitlist
+            </button>
+          </div>
+        </form>
+        <p class="form-note">No spam, ever. Unsubscribe anytime.</p>
+      </div>
+
+      <div class="social-proof">
+        <div class="avatars">
+          <div class="avatar">S</div>
+          <div class="avatar">P</div>
+          <div class="avatar">R</div>
+          <div class="avatar">A</div>
+        </div>
+        <span>Join early runners already signed up</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- How it works -->
+  <section class="section">
+    <div class="container">
+      <p class="section-label">How it works</p>
+      <h2 class="section-title">Three steps to your next race</h2>
+      <p class="section-sub">Set up a challenge in under a minute. Everything else is automatic.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Create a challenge</h3>
+          <p>Pick individual or team mode, set the duration, and choose a stake amount. ₹0 is valid too — it's about the pride.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Invite your crew</h3>
+          <p>Share a link. Friends join, agree on goals, and the challenge locks when everyone's ready. No manual setup on their end.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Run &amp; settle</h3>
+          <p>Apple Health tracks your km automatically. When time's up, the app calculates who owes what and settlement is one tap away.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Features -->
+  <section class="section">
+    <div class="container">
+      <p class="section-label">Features</p>
+      <h2 class="section-title">Everything you need to stay honest</h2>
+      <p class="section-sub">Built for serious runners who want real accountability.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon">🏃</span>
+          <h4>Auto km tracking</h4>
+          <p>Pulls your running distance directly from Apple Health. No manual logging, no cheating.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">⚖️</span>
+          <h4>Smart goal setting</h4>
+          <p>Goals are calibrated from your actual running history so challenges are fair, not arbitrary.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">👥</span>
+          <h4>Team battles</h4>
+          <p>Pick sides, run together. Team goals adapt automatically when members join or leave.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">💰</span>
+          <h4>Real stakes</h4>
+          <p>Stake real money in INR. Winners get paid by losers — 0% commission, peer-to-peer via UPI or cash.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🧾</span>
+          <h4>Net settlement</h4>
+          <p>Across multiple challenges? Debts and credits are automatically netted — one payment clears everything.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">📱</span>
+          <h4>iOS-native</h4>
+          <p>Built for iPhone. Smooth, fast, and lives on your home screen. Widget shows your progress at a glance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- Bottom CTA -->
+  <section class="bottom-cta">
+    <div class="container">
+      <h2>Ready to put<br /><span style="color: var(--green)">skin in the game?</span></h2>
+      <p>Join the waitlist and be first to know when PaceWolf launches on the App Store.</p>
+      <a class="nav-cta" href="#waitlist" style="display:inline-block; font-size:16px; padding:14px 32px;">
+        Get Early Access
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="/images/logo.png" alt="PaceWolf" />
+        <span>PaceWolf</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://app.pacewolf.run/privacy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="mailto:hello@pacewolf.run">Contact</a>
+      </div>
+      <span class="footer-copy">© 2026 PaceWolf. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    async function submitWaitlist(e) {
+      e.preventDefault();
+      const form = document.getElementById('waitlist-form');
+      const btn = document.getElementById('submit-btn');
+      const successMsg = document.getElementById('success-msg');
+      const email = form.querySelector('input[name="email"]').value;
+
+      btn.disabled = true;
+      btn.textContent = 'Joining...';
+
+      try {
+        // POST to your waitlist endpoint — replace or wire up in the backend
+        const res = await fetch('https://app.pacewolf.run/api/waitlist/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+
+        if (res.ok || res.status === 201) {
+          form.style.display = 'none';
+          successMsg.style.display = 'block';
+        } else {
+          throw new Error('Server error');
+        }
+      } catch {
+        // Fallback: open mailto so no submission is ever lost
+        window.location.href = 'mailto:hello@pacewolf.run?subject=Waitlist%20signup&body=' + encodeURIComponent(email);
+        btn.disabled = false;
+        btn.textContent = 'Join Waitlist';
+      }
+    }
+  </script>
+
+</body>
+</html>
